@@ -1,0 +1,11 @@
+.event-card{
+transition:transform 0.3s;
+}
+
+.event-card:hover{
+transform:scale(1.05);
+}
+
+.btn:hover{
+background:#ff1a8c;
+}

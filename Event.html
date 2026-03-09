@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festify</title>
+
+<style>
+:root {
+    --primary-pink:#ffafbd;
+    --secondary-pink:#ffc3a0;
+    --dark-rose:#e91e63;
+    --glass:rgba(255,255,255,0.25);
+    --text-color:#4a4a4a;
+}
+
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:linear-gradient(135deg,var(--primary-pink),var(--secondary-pink));
+    min-height:100vh;
+    color:var(--text-color);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    border:1px solid var(--glass);
+    padding:40px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.1);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    border-bottom:1px solid var(--glass);
+    padding-bottom:15px;
+}
+
+.page{display:none;}
+.active{display:block;animation:fadeIn .5s ease;}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2,h3{color:var(--dark-rose);margin-bottom:15px;}
+
+.input-group{margin-bottom:15px;}
+
+label{display:block;margin-bottom:5px;font-weight:600;}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--glass);
+    background:rgba(255,255,255,0.5);
+    outline:none;
+}
+
+button{
+    background:var(--dark-rose);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+}
+
+button:hover{background:#c2185b;transform:scale(1.05);}
+
+.event-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.6);
+    border-radius:15px;
+    overflow:hidden;
+    border:1px solid white;
+    text-align:center;
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card-img{
+    width:100%;
+    height:160px;
+    background-size:cover;
+    background-position:center;
+}
+
+.card-content{padding:20px;flex-grow:1;}
+.card-content p{font-size:.9rem;margin-bottom:15px;color:#666;}
+
+.reg-tracker{
+    margin-top:40px;
+    background:rgba(255,255,255,0.3);
+    padding:20px;
+    border-radius:15px;
+    border:1px solid var(--glass);
+}
+
+.reg-item{
+    display:flex;
+    justify-content:space-between;
+    background:white;
+    padding:10px 15px;
+    border-radius:8px;
+    margin-top:10px;
+    font-weight:bold;
+    color:var(--dark-rose);
+}
+
+.status-badge{
+    background:#4caf50;
+    color:white;
+    padding:2px 8px;
+    border-radius:5px;
+    font-size:.75rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginPage" class="page active">
+<div style="text-align:center;">
+<img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/K_L_University_logo.png/220px-K_L_University_logo.png" style="width:100px;margin-bottom:10px;">
+<h2>Student Login</h2>
+<p>Festify</p>
+</div>
+
+<div class="input-group" style="margin-top:20px;">
+<label>Student ID</label>
+<input type="text" id="studentID">
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password">
+</div>
+
+<button style="width:100%;" onclick="showPage('homePage')">Access Portal</button>
+</div>
+
+<!-- HOME -->
+<div id="homePage" class="page">
+
+<nav>
+<div>
+<strong>Welcome, MOSANGI VIJAYA LAKSHMI</strong>
+<div style="font-size:.8rem;">Dept: CSIT | Cluster: 3 | Sec: 10</div>
+</div>
+<button onclick="showPage('loginPage')">Logout</button>
+</nav>
+
+<h3>Available Events</h3>
+
+<div class="event-grid">
+
+<!-- TECH -->
+<div class="card">
+<div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=500');"></div>
+<div class="card-content">
+<h4>Technical Fest</h4>
+<p>Coding, DSA challenges, and tech showcases.</p>
+<button onclick="openRegistration('Technical Fest')">Register Now</button>
+</div>
+</div>
+
+<!-- CULTURAL (UPDATED) -->
+<div class="card">
+<div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1514525253344-7814d2e99965?auto=format&fit=crop&q=80&w=500');"></div>
+
+<img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=600&q=80"
+style="width:100%;height:140px;object-fit:cover;">
+
+<div class="card-content">
+<h4>Cultural Meet</h4>
+<p>Experience music, dance, and vibrant arts.</p>
+<button onclick="openRegistration('Cultural Meet')">Register Now</button>
+</div>
+</div>
+
+<!-- SPORTS -->
+<div class="card">
+<div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&q=80&w=500');"></div>
+<div class="card-content">
+<h4>Sports Meet</h4>
+<p>Athletic competitions and team sports.</p>
+<button onclick="openRegistration('Sports Meet')">Register Now</button>
+</div>
+</div>
+
+</div>
+
+<div class="reg-tracker">
+<h3>My Registrations</h3>
+<div id="registrationList">
+<p style="opacity:.6;font-style:italic;">No events registered yet.</p>
+</div>
+</div>
+
+</div>
+
+<!-- REG PAGE -->
+<div id="regPage" class="page">
+<h2>Event Registration</h2>
+
+<div class="input-group">
+<label>Selected Event</label>
+<input type="text" id="displayEventName" readonly>
+</div>
+
+<div class="input-group">
+<label>Preferred Slot</label>
+<input type="datetime-local" id="eventTime">
+</div>
+
+<button onclick="confirmRegistration()">Confirm Registration</button>
+<button onclick="showPage('homePage')" style="background:none;color:var(--dark-rose);">Cancel</button>
+</div>
+
+</div>
+
+<script>
+let myRegistrations=[];
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function openRegistration(name){
+document.getElementById('displayEventName').value=name;
+showPage('regPage');
+}
+
+function confirmRegistration(){
+const eventName=document.getElementById('displayEventName').value;
+const time=document.getElementById('eventTime').value;
+
+if(!time){alert("Select time slot");return;}
+
+if(myRegistrations.includes(eventName)){
+alert("Already registered");
+}else{
+myRegistrations.push(eventName);
+updateRegistrationUI();
+alert("Registered successfully!");
+}
+showPage('homePage');
+}
+
+function updateRegistrationUI(){
+const list=document.getElementById('registrationList');
+list.innerHTML="";
+myRegistrations.forEach(e=>{
+const div=document.createElement('div');
+div.className="reg-item";
+div.innerHTML=`<span>${e}</span><span class="status-badge">Confirmed</span>`;
+list.appendChild(div);
+});
+}
+</script>
+
+</body>
+</html>

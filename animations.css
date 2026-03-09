@@ -1,0 +1,91 @@
+/* FADE IN ANIMATION */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+@keyframes slideUp{
+from{
+transform:translateY(40px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+.hero{
+animation:fadeIn 2s ease-in;
+}
+
+/* EVENT CARD ANIMATION */
+
+.event-card{
+animation:slideUp 1s ease-in;
+transition:0.3s;
+}
+
+/* CARD HOVER EFFECT */
+
+.event-card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* BUTTON HOVER */
+
+button:hover{
+transform:scale(1.05);
+transition:0.3s;
+}
+
+/* NAV LINK HOVER EFFECT */
+
+nav a{
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+width:0%;
+height:2px;
+left:0;
+bottom:-3px;
+background:#ff4da6;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* FORM INPUT FOCUS */
+
+input:focus, select:focus{
+border-color:#ff4da6;
+outline:none;
+box-shadow:0 0 5px #ffb3d9;
+}
+
+/* IMAGE ZOOM */
+
+.event-card img{
+transition:0.3s;
+}
+
+.event-card:hover img{
+transform:scale(1.05);
+}
+
+/* PAGE FADE TRANSITION */
+
+body{
+animation:fadeIn 1.2s;
+}
